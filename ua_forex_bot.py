@@ -63,23 +63,30 @@ for pair, (sym, dec, sl_d, tp_d) in PAIRS.items():
     trend = sma(closes, 50)
     sma20 = sma(closes, 20)
 
-    # LOGIC: RSI + Trend
+    # SMART LOGIC + PROTECTION
     if r < 30 and price > trend:
         signal = "BUY 🟢"
-        reason = f"RSI Oversold ({r:.0f}) + Price above Trend"
+        reason = f"RSI Oversold ({r:.0f}) + Bounce from Trend - Good BUY"
     elif r > 70 and price < trend:
         signal = "SELL 🔴"
-        reason = f"RSI Overbought ({r:.0f}) + Price below Trend"
+        reason = f"RSI Overbought ({r:.0f}) + Rejection from Trend - Good SELL"
+    elif r > 70:
+        signal = "WAIT ⏳"
+        reason = f"PROTECTED - RSI Overbought ({r:.0f}), Too expensive to BUY - Wait for pullback"
+    elif r < 30:
+        signal = "WAIT ⏳"
+        reason = f"PROTECTED - RSI Oversold ({r:.0f}), Too cheap to SELL - Wait for bounce"
     elif price > sma20 and price > trend:
         signal = "BUY 🟢"
-        reason = f"Uptrend - Price above SMA20 & SMA50, RSI {r:.0f}"
+        reason = f"Uptrend - Price above SMA20 & SMA50, RSI {r:.0f} (Safe Zone)"
     elif price < sma20 and price < trend:
         signal = "SELL 🔴"
-        reason = f"Downtrend - Price below SMA20 & SMA50, RSI {r:.0f}"
+        reason = f"Downtrend - Price below SMA20 & SMA50, RSI {r:.0f} (Safe Zone)"
     else:
         signal = "WAIT ⏳"
         reason = f"No clear setup - RSI {r:.0f}, Price near Trend"
-        # Idan WAIT, kar a tura SL/TP na karya
+
+    if signal.startswith("WAIT"):
         msg = f"""📊 UA FOREX SIGNAL - SMART
 
 Pair: {pair}
@@ -114,4 +121,4 @@ Take Profit: {tp:.{dec}f}
 ⚠️ Not financial advice - Manage Risk"""
     send(msg)
 
-print("Done - Smart signals sent")
+print("Done - Protected Smart signals sent")
