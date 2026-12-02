@@ -156,3 +156,47 @@ Take Profit 2: {tp2:.{dec}f} (Let it run)
 ⏰ M15 - Manage Risk""")
 
 print("Done Pro")
+# --- DAILY SUMMARY - Karfe 7 na safe (6 UTC) ---
+import datetime as dt
+now_utc = dt.datetime.utcnow()
+# 6 UTC = 7am Lagos
+if now_utc.hour == 6:
+    closed = [x for x in history if x.get("status") == "CLOSED"]
+    open_trades = [x for x in history if x.get("status") == "OPEN"]
+    
+    total = len(closed)
+    wins = len([x for x in closed if "WIN" in x.get("result","")])
+    losses = len([x for x in closed if "LOSS" in x.get("result","")])
+    win_rate = (wins / total * 100) if total > 0 else 0
+    
+    # Mafi kyawun pair
+    best = ""
+    for pair_name in PAIRS:
+        c = [x for x in closed if x["pair"] == pair_name]
+        if c:
+            w = len([x for x in c if "WIN" in x.get("result","")])
+            best += f"\n{pair_name}: {w}/{len(c)} Wins"
+    if not best:
+        best = "\nNo closed trades yet - Today is first day"
+    
+    summary = f"""☀️ UA FOREX - DAILY SUMMARY
+
+📅 Date: {now_utc.strftime('%Y-%m-%d')}
+
+📊 TOTAL RESULTS:
+Total Closed: {total}
+Wins: {wins} ✅
+Losses: {losses} ❌
+Win Rate: {win_rate:.0f}%
+
+🏆 BY PAIR:{best}
+
+🔓 OPEN TRADES NOW: {len(open_trades)}
+"""
+    for t in open_trades:
+        summary += f"\n- {t['pair']} {t['signal']} @ {t['entry']}"
+    
+    summary += "\n\n💪 Good morning! New signals coming every hour."
+    send(summary)
+
+print("Done Pro")
