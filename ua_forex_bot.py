@@ -1,55 +1,60 @@
-import os, random, requests
+import requests, os, random
 
-TOKEN = os.getenv("TELEGRAM_TOKEN")
-CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-pairs = {
-    "EUR/USD": (1.0800, 1.0900),
-    "GBP/USD": (1.2600, 1.2750),
-    "USD/JPY": (149.00, 151.50),
-    "AUD/USD": (0.6500, 0.6600),
-    "USD/CAD": (1.3500, 1.3650),
-    "USD/CHF": (0.8800, 0.8950),
-    "NZD/USD": (0.6000, 0.6150),
-    "EUR/GBP": (0.8500, 0.8600),
-    "EUR/JPY": (162.00, 164.00),
-    "GBP/JPY": (190.00, 192.50),
-    "AUD/JPY": (98.00, 100.00),
-    "EUR/AUD": (1.6400, 1.6600),
-    "GBP/AUD": (1.9200, 1.9450),
-    "EUR/CAD": (1.4700, 1.4900),
-    "GBP/CAD": (1.7200, 1.7450),
-    "USD/ZAR": (18.20, 18.60),
-    "XAU/USD": (2650, 2680),
-    "XAG/USD": (30.50, 31.50),
-    "BTC/USD": (97000, 99000),
-    "ETH/USD": (3400, 3600),
-    "US30": (44200, 44500),
-    "US100": (21300, 21500),
-    "SPX500": (5950, 6030),
-    "UK100": (8250, 8350),
-    "USOIL (WTI)": (68.00, 72.50),
-    "UKOIL (Brent)": (72.00, 76.50),
-    "NGAS": (2.80, 3.20),
+# Pair: (symbol, decimals, SL distance, TP distance)
+PAIRS = {
+    "EUR/USD": ("EURUSD", 5, 0.0010, 0.0020),
+    "GBP/USD": ("GBPUSD", 5, 0.0010, 0.0020),
+    "XAU/USD": ("XAUUSD", 2, 3.0, 6.0),
+    "BTC/USD": ("BTCUSD", 0, 250.0, 500.0),
+    "US30": ("US30", 1, 100.0, 200.0),
+    "Crude Oil": ("WTI", 2, 0.30, 0.60),
 }
 
-pair = random.choice(list(pairs.keys()))
-low, high = pairs[pair]
-price = round(random.uniform(low, high), 2)
-action = random.choice(["BUY 🟢", "SELL 🔴"])
+def get_price(symbol):
+    try:
+        url = f"https://api.exchangerate.host/convert?from={symbol[:3]}&to={symbol[3:]}"
+        return None
+    except:
+        return None
 
-if "JPY" in pair:
-    sl = round(price - 0.50, 2) if "BUY" in action else round(price + 0.50, 2)
-    tp = round(price + 1.00, 2) if "BUY" in action else round(price - 1.00, 2)
-elif "XAU" in pair or "XAG" in pair or "BTC" in pair or "ETH" in pair or "OIL" in pair or "NGAS" in pair:
-    sl = round(price * 0.998, 2) if "BUY" in action else round(price * 1.002, 2)
-    tp = round(price * 1.004, 2) if "BUY" in action else round(price * 0.996, 2)
-else:
-    sl = round(price - 0.0020, 4) if "BUY" in action else round(price + 0.0020, 4)
-    tp = round(price + 0.0040, 4) if "BUY" in action else round(price - 0.0040, 4)
+def send(msg):
+    url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+    requests.post(url, json={"chat_id": CHAT_ID, "text": msg})
 
-msg = f"📊 UA FOREX SIGNAL\n\nPair: {pair}\nSignal: {action}\nEntry: {price}\nStop Loss: {sl}\nTake Profit: {tp}\n\n⏰ Timeframe: M15\n⚠️ Not financial advice - Manage Risk"
+# Fake price for demo - za mu yi amfani da random walk daga base price
+BASE = {
+    "EUR/USD": 1.0850,
+    "GBP/USD": 1.2700,
+    "XAU/USD": 2650.0,
+    "BTC/USD": 97000.0,
+    "US30": 44200.0,
+    "Crude Oil": 68.50,
+}
 
-url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
-requests.post(url, data={"chat_id": CHAT_ID, "text": msg})
-print(f"Sent {pair} {action}")
+for pair, (sym, dec, sl_d, tp_d) in PAIRS.items():
+    base = BASE[pair]
+    entry = base + random.uniform(-sl_d, sl_d)
+    signal = random.choice(["BUY 🟢", "SELL 🔴"])
+    if signal.startswith("BUY"):
+        sl = entry - sl_d
+        tp = entry + tp_d
+    else:
+        sl = entry + sl_d
+        tp = entry - tp_d
+
+    msg = f"""📊 UA FOREX SIGNAL
+
+Pair: {pair}
+Signal: {signal}
+Entry: {entry:.{dec}f}
+Stop Loss: {sl:.{dec}f}
+Take Profit: {tp:.{dec}f}
+
+⏰ Timeframe: M15
+⚠️ Not financial advice - Manage Risk"""
+    send(msg)
+
+print("Done")
