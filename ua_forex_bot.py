@@ -1,16 +1,19 @@
-import requests, os
+import requests, os, json, datetime
 
 TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
 PAIRS = {
-    "EUR/USD": ("EURUSD=X", 5, 0.0010, 0.0020),
-    "GBP/USD": ("GBPUSD=X", 5, 0.0010, 0.0020),
-    "XAU/USD": ("GC=F", 2, 3.0, 6.0),
-    "BTC/USD": ("BTC-USD", 0, 250.0, 500.0),
-    "US30": ("^DJI", 1, 100.0, 200.0),
-    "Crude Oil": ("CL=F", 2, 0.30, 0.60),
+    "EUR/USD": ("EURUSD=X", 5, 0.0010, 0.0020, 0.0035),
+    "GBP/USD": ("GBPUSD=X", 5, 0.0010, 0.0020, 0.0035),
+    "XAU/USD": ("GC=F", 2, 3.0, 6.0, 10.0),
+    "BTC/USD": ("BTC-USD", 0, 250.0, 500.0, 900.0),
+    "US30": ("^DJI", 1, 100.0, 200.0, 350.0),
+    "Crude Oil": ("CL=F", 2, 0.30, 0.60, 1.00),
 }
+# Format: (symbol, decimals, SL_dist, TP1_dist, TP2_dist)
+
+HISTORY_FILE = "signals_history.json"
 
 def get_data(symbol):
     try:
@@ -21,104 +24,135 @@ def get_data(symbol):
         closes = [c for c in result["indicators"]["quote"][0]["close"] if c is not None]
         price = result["meta"]["regularMarketPrice"]
         return float(price), closes
-    except Exception as e:
-        print(f"Failed {symbol}: {e}")
+    except:
         return None, []
 
 def rsi(closes, period=14):
-    if len(closes) < period + 1:
-        return 50
+    if len(closes) < period + 1: return 50
     gains, losses = [], []
     for i in range(1, period + 1):
         diff = closes[-i] - closes[-i-1]
-        if diff > 0:
-            gains.append(diff)
-        else:
-            losses.append(abs(diff))
+        if diff > 0: gains.append(diff)
+        else: losses.append(abs(diff))
     avg_gain = sum(gains) / period
     avg_loss = sum(losses) / period
-    if avg_loss == 0:
-        return 100
+    if avg_loss == 0: return 100
     rs = avg_gain / avg_loss
     return 100 - (100 / (1 + rs))
 
 def sma(closes, period):
-    if len(closes) < period:
-        return closes[-1]
+    if len(closes) < period: return closes[-1]
     return sum(closes[-period:]) / period
 
 def send(msg):
     url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
     requests.post(url, json={"chat_id": CHAT_ID, "text": msg})
 
-FALLBACK = {"EUR/USD": 1.0850, "GBP/USD": 1.2700, "XAU/USD": 2650.0, "BTC/USD": 97000.0, "US30": 44200.0, "Crude Oil": 68.50}
+def load_history():
+    try:
+        with open(HISTORY_FILE, "r") as f: return json.load(f)
+    except: return []
 
-for pair, (sym, dec, sl_d, tp_d) in PAIRS.items():
+def save_history(h):
+    with open(HISTORY_FILE, "w") as f: json.dump(h, f, indent=2)
+
+FALLBACK = {"EUR/USD": 1.0850, "GBP/USD": 1.2700, "XAU/USD": 2650.0, "BTC/USD": 97000.0, "US30": 44200.0, "Crude Oil": 68.50}
+history = load_history()
+
+# --- 1. DUBA OLD SIGNALS: Shin sun ci nasara? ---
+updated = []
+for h in history:
+    if h.get("status") != "OPEN": 
+        updated.append(h); continue
+    # Duba farashi yanzu
+    sym = PAIRS[h["pair"]][0]
+    price_now, _ = get_data(sym)
+    if price_now is None: 
+        updated.append(h); continue
+    win = loss = False
+    if h["signal"] == "BUY":
+        if price_now >= h["tp2"]: win = True; result = "WIN TP2 🏆"
+        elif price_now >= h["tp1"]: win = True; result = "WIN TP1 ✅"
+        elif price_now <= h["sl"]: loss = True; result = "LOSS ❌"
+        else: updated.append(h); continue
+    else: # SELL
+        if price_now <= h["tp2"]: win = True; result = "WIN TP2 🏆"
+        elif price_now <= h["tp1"]: win = True; result = "WIN TP1 ✅"
+        elif price_now >= h["sl"]: loss = True; result = "LOSS ❌"
+        else: updated.append(h); continue
+    
+    h["status"] = "CLOSED"
+    h["result"] = result
+    h["closed_price"] = price_now
+    updated.append(h)
+    send(f"📊 RESULT UPDATE\n\nPair: {h['pair']}\nSignal: {h['signal']} @ {h['entry']}\nResult: {result}\nClosed Price: {price_now}")
+
+history = updated
+save_history(history)
+
+# --- 2. WIN RATE ---
+def get_winrate(pair):
+    closed = [x for x in history if x["pair"] == pair and x.get("status") == "CLOSED"]
+    if not closed: return "No data yet"
+    wins = len([x for x in closed if "WIN" in x["result"]])
+    rate = wins / len(closed) * 100
+    return f"{wins}/{len(closed)} Wins = {rate:.0f}%"
+
+# --- 3. SABON SIGNALS ---
+for pair, (sym, dec, sl_d, tp1_d, tp2_d) in PAIRS.items():
     price, closes = get_data(sym)
     if price is None:
-        price = FALLBACK[pair]
-        closes = [price]*30
+        price = FALLBACK[pair]; closes = [price]*30
+    r = rsi(closes); trend = sma(closes, 50); sma20 = sma(closes, 20)
 
-    r = rsi(closes)
-    trend = sma(closes, 50)
-    sma20 = sma(closes, 20)
-
-    # SMART LOGIC + PROTECTION
     if r < 30 and price > trend:
-        signal = "BUY 🟢"
-        reason = f"RSI Oversold ({r:.0f}) + Bounce from Trend - Good BUY"
+        signal = "BUY"; reason = f"RSI Oversold ({r:.0f}) + Bounce - Good BUY"
     elif r > 70 and price < trend:
-        signal = "SELL 🔴"
-        reason = f"RSI Overbought ({r:.0f}) + Rejection from Trend - Good SELL"
+        signal = "SELL"; reason = f"RSI Overbought ({r:.0f}) + Rejection - Good SELL"
     elif r > 70:
-        signal = "WAIT ⏳"
-        reason = f"PROTECTED - RSI Overbought ({r:.0f}), Too expensive to BUY - Wait for pullback"
+        signal = "WAIT"; reason = f"PROTECTED - RSI Overbought ({r:.0f}), Too expensive to BUY"
     elif r < 30:
-        signal = "WAIT ⏳"
-        reason = f"PROTECTED - RSI Oversold ({r:.0f}), Too cheap to SELL - Wait for bounce"
+        signal = "WAIT"; reason = f"PROTECTED - RSI Oversold ({r:.0f}), Too cheap to SELL"
     elif price > sma20 and price > trend:
-        signal = "BUY 🟢"
-        reason = f"Uptrend - Price above SMA20 & SMA50, RSI {r:.0f} (Safe Zone)"
+        signal = "BUY"; reason = f"Uptrend, RSI {r:.0f} (Safe Zone)"
     elif price < sma20 and price < trend:
-        signal = "SELL 🔴"
-        reason = f"Downtrend - Price below SMA20 & SMA50, RSI {r:.0f} (Safe Zone)"
+        signal = "SELL"; reason = f"Downtrend, RSI {r:.0f} (Safe Zone)"
     else:
-        signal = "WAIT ⏳"
-        reason = f"No clear setup - RSI {r:.0f}, Price near Trend"
+        signal = "WAIT"; reason = f"No setup - RSI {r:.0f}"
 
-    if signal.startswith("WAIT"):
-        msg = f"""📊 UA FOREX SIGNAL - SMART
+    winrate = get_winrate(pair)
 
-Pair: {pair}
-Signal: {signal}
-Price Now: {price:.{dec}f}
-RSI (14): {r:.1f}
-Reason: {reason}
-
-⏰ Timeframe: M15
-⚠️ No trade - Wait for setup"""
-        send(msg)
+    if signal == "WAIT":
+        send(f"📊 UA FOREX - SMART\n\nPair: {pair}\nSignal: WAIT ⏳\nPrice: {price:.{dec}f}\nRSI: {r:.1f}\nReason: {reason}\n\n📈 Win Rate: {winrate}\n⏰ M15")
         continue
 
-    if signal.startswith("BUY"):
-        sl = price - sl_d
-        tp = price + tp_d
+    if signal == "BUY":
+        sl = price - sl_d; tp1 = price + tp1_d; tp2 = price + tp2_d
+        emoji = "🟢"
     else:
-        sl = price + sl_d
-        tp = price - tp_d
+        sl = price + sl_d; tp1 = price - tp1_d; tp2 = price - tp2_d
+        emoji = "🔴"
 
-    msg = f"""📊 UA FOREX SIGNAL - SMART
+    # Ajiye signal don tracker
+    history.append({
+        "pair": pair, "signal": signal, "entry": price, "sl": sl,
+        "tp1": tp1, "tp2": tp2, "status": "OPEN",
+        "time": str(datetime.datetime.now())
+    })
+    save_history(history)
+
+    send(f"""📊 UA FOREX - PRO
 
 Pair: {pair}
-Signal: {signal}
+Signal: {signal} {emoji}
 Entry: {price:.{dec}f}
 Stop Loss: {sl:.{dec}f}
-Take Profit: {tp:.{dec}f}
+Take Profit 1: {tp1:.{dec}f} (Take 50% profit)
+Take Profit 2: {tp2:.{dec}f} (Let it run)
 
-📈 RSI (14): {r:.1f}
+📈 RSI: {r:.1f}
 🧠 Reason: {reason}
-⏰ Timeframe: M15
-⚠️ Not financial advice - Manage Risk"""
-    send(msg)
+🏆 Win Rate ({pair}): {winrate}
+⏰ M15 - Manage Risk""")
 
-print("Done - Protected Smart signals sent")
+print("Done Pro")
