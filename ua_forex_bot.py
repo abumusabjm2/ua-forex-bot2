@@ -163,7 +163,19 @@ for pair, (sym, dec, sl_d, tp1_d, tp2_d) in PAIRS.items():
     if price is None:
         price = FALLBACK[pair]; closes = [price]*30
     r = rsi(closes); trend = sma(closes, 50); sma20 = sma(closes, 20)
+    news_warnings, news_bias = check_news(pair)
+    if news_warnings:
+        if any("⛔" in w for w in news_warnings):
+            msg = f"""📊 UA FOREX SIGNAL - NEWS FILTER
+Pair: {pair}
+Signal: WAIT ⏳ - NEWS COMING
+Price Now: {price:.{dec}f}
 
+{chr(10).join(news_warnings)}
+
+⚠️ Kada ka shiga trade har sai News ya wuce"""
+            send(msg)
+            continue
     if r < 30 and price > trend:
         signal = "BUY"; reason = f"RSI Oversold ({r:.0f}) + Bounce - Good BUY"
     elif r > 70 and price < trend:
