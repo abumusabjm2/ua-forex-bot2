@@ -14,6 +14,17 @@ PAIRS = {
 }
 # Format: (symbol, decimals, SL_dist, TP1_dist, TP2_dist)
 
+def get_session():
+    hour = dt.datetime.utcnow().hour
+    if hour >= 22 or hour < 0:
+        return "Sydney 🌏"
+    elif hour < 8:
+        return "Tokyo / Asia 🌏"
+    elif hour < 13:
+        return "London 🇬🇧"
+    else:
+        return "New York 🇺🇸"
+        
 HISTORY_FILE = "signals_history.json"
 
 def get_data(symbol):
@@ -216,6 +227,7 @@ Price Now: {price:.{dec}f}
     send(f"""📊 UA FOREX - PRO
 
 Pair: {pair}
+Session: {get_session()}
 Signal: {signal} {emoji}
 Entry: {price:.{dec}f}
 Stop Loss: {sl:.{dec}f}
