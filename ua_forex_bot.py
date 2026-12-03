@@ -58,7 +58,66 @@ def save_history(h):
 
 FALLBACK = {"EUR/USD": 1.0850, "GBP/USD": 1.2700, "XAU/USD": 2650.0, "BTC/USD": 97000.0, "US30": 44200.0, "Crude Oil": 68.50}
 history = load_history()
+# --- ECONOMIC CALENDAR ---
+def get_news():
+    try:
+        url = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        r = requests.get(url, timeout=15)
+        return r.json()
+    except:
+        return []
 
+NEWS_MAP = {
+    "EUR/USD": ["EUR","USD"],
+    "GBP/USD": ["GBP","USD"],
+    "XAU/USD": ["USD"],
+    "BTC/USD": ["USD"],
+    "US30": ["USD"],
+    "Crude Oil": ["USD"],
+}
+
+def check_news(pair):
+    events = get_news()
+    now = dt.datetime.utcnow()
+    warnings = []
+    bias = None  # "BUY" or "SELL" for the pair
+    for e in events:
+        curr = e.get("country","")
+        if curr not in NEWS_MAP.get(pair, []):
+            continue
+        if e.get("impact","") != "High":
+            continue
+        # Time na Forex Factory yana UTC
+        try:
+            event_time = dt.datetime.strptime(e.get("date",""), "%Y-%m-%dT%H:%M:%S")
+        except:
+            continue
+        diff_hours = (event_time - now).total_seconds() / 3600
+        # Lagos time = UTC + 1
+        lagos_time = event_time + dt.timedelta(hours=1)
+        title = e.get("title","")
+        actual = e.get("actual","")
+        forecast = e.get("forecast","")
+        previous = e.get("previous","")
+
+        # 1. News yana zuwa cikin 2 hours
+        if 0 <= diff_hours <= 2:
+            warnings.append(f"⛔ {title} ({curr}) - {lagos_time.strftime('%A %H:%M')} Lagos - HIGH IMPACT")
+        # 2. News ya riga ya fito a cikin 1h da ta wuce, mu duba Actual vs Forecast
+        if -1 <= diff_hours < 0 and actual not in ["", None] and forecast not in ["", None]:
+            try:
+                a, f = float(str(actual).replace("%","").replace("K","")), float(str(forecast).replace("%","").replace("K",""))
+                # Idan curr shine base currency na pair, BUY = currency ta yi karfi
+                is_base = pair.startswith(curr) or (curr=="USD" and pair in ["XAU/USD","BTC/USD","US30","Crude Oil"])
+                if a > f:
+                    bias = "BUY" if is_base else "SELL"
+                    warnings.append(f"📰 {title}: Actual {actual} > Forecast {forecast} = {curr} Strong")
+                elif a < f:
+                    bias = "SELL" if is_base else "BUY"
+                    warnings.append(f"📰 {title}: Actual {actual} < Forecast {forecast} = {curr} Weak")
+            except:
+                pass
+    return warnings, bias
 # --- 1. DUBA OLD SIGNALS: Shin sun ci nasara? ---
 updated = []
 for h in history:
