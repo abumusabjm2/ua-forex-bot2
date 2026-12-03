@@ -2,10 +2,7 @@ name: UA Forex Bot
 
 on:
   schedule:
-    - cron: '0 22 * * 1-5'
-    - cron: '0 0 * * 1-5'
-    - cron: '0 8 * * 1-5'
-    - cron: '0 13 * * 1-5'
+    - cron: '*/20 * * * *'
   workflow_dispatch:
 
 permissions:
