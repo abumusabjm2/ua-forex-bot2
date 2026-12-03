@@ -206,7 +206,7 @@ Price Now: {price:.{dec}f}
     winrate = get_winrate(pair)
 
     if signal == "WAIT":
-        send(f"📊 UA FOREX - SMART\n\nPair: {pair}\nSession: {get_session()}\nSignal:
+        send(f""" 📊 UA FOREX - SMART\nPair: {pair}\nSession: {get_session()}\nSignal: WAIT ⏳\nPrice: {price:.{dec}f}\nRSI: {r:.1f}\nReason: {reason}""")
         continue
 
     if signal == "BUY":
