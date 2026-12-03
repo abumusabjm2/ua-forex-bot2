@@ -42,8 +42,10 @@
     "sl": 51357.32,
     "tp1": 51057.32,
     "tp2": 50907.32,
-    "status": "OPEN",
-    "time": "2026-12-02 23:11:54.595805"
+    "status": "CLOSED",
+    "time": "2026-12-02 23:11:54.595805",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 50886.17
   },
   {
     "pair": "Crude Oil",
@@ -88,8 +90,10 @@
     "sl": 51357.32,
     "tp1": 51057.32,
     "tp2": 50907.32,
-    "status": "OPEN",
-    "time": "2026-12-02 23:20:28.976112"
+    "status": "CLOSED",
+    "time": "2026-12-02 23:20:28.976112",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 50888.56
   },
   {
     "pair": "Crude Oil",
@@ -110,8 +114,10 @@
     "sl": 1.0813000000000001,
     "tp1": 1.0843,
     "tp2": 1.0858,
-    "status": "OPEN",
-    "time": "2026-12-03 06:02:28.241766"
+    "status": "CLOSED",
+    "time": "2026-12-03 06:02:28.241766",
+    "result": "LOSS \u274c",
+    "closed_price": 1.0813
   },
   {
     "pair": "GBP/USD",
@@ -142,8 +148,10 @@
     "sl": 51357.32,
     "tp1": 51057.32,
     "tp2": 50907.32,
-    "status": "OPEN",
-    "time": "2026-12-03 06:02:30.172572"
+    "status": "CLOSED",
+    "time": "2026-12-03 06:02:30.172572",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 50887.57
   },
   {
     "pair": "Crude Oil",
@@ -186,8 +194,10 @@
     "sl": 51357.32,
     "tp1": 51057.32,
     "tp2": 50907.32,
-    "status": "OPEN",
-    "time": "2026-12-03 12:38:13.085703"
+    "status": "CLOSED",
+    "time": "2026-12-03 12:38:13.085703",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 50886.87
   },
   {
     "pair": "Crude Oil",
@@ -230,8 +240,10 @@
     "sl": 51357.32,
     "tp1": 51057.32,
     "tp2": 50907.32,
-    "status": "OPEN",
-    "time": "2026-12-03 13:51:27.518255"
+    "status": "CLOSED",
+    "time": "2026-12-03 13:51:27.518255",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 50888.56
   },
   {
     "pair": "EUR/USD",
@@ -272,8 +284,10 @@
     "sl": 51357.32,
     "tp1": 51057.32,
     "tp2": 50907.32,
-    "status": "OPEN",
-    "time": "2026-12-03 14:04:20.966573"
+    "status": "CLOSED",
+    "time": "2026-12-03 14:04:20.966573",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 50884.33
   },
   {
     "pair": "GBP/USD",
@@ -292,7 +306,39 @@
     "sl": 51357.32,
     "tp1": 51057.32,
     "tp2": 50907.32,
+    "status": "CLOSED",
+    "time": "2026-12-03 14:19:16.276350",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 50884.33
+  },
+  {
+    "pair": "GBP/USD",
+    "signal": "SELL",
+    "entry": 1.2967,
+    "sl": 1.2976999999999999,
+    "tp1": 1.2947,
+    "tp2": 1.2932,
     "status": "OPEN",
-    "time": "2026-12-03 14:19:16.276350"
+    "time": "2026-12-03 14:47:23.411974"
+  },
+  {
+    "pair": "US30",
+    "signal": "SELL",
+    "entry": 50886.17,
+    "sl": 50986.17,
+    "tp1": 50686.17,
+    "tp2": 50536.17,
+    "status": "OPEN",
+    "time": "2026-12-03 14:47:25.330021"
+  },
+  {
+    "pair": "Crude Oil",
+    "signal": "SELL",
+    "entry": 84.93,
+    "sl": 85.23,
+    "tp1": 84.33000000000001,
+    "tp2": 83.93,
+    "status": "OPEN",
+    "time": "2026-12-03 14:47:25.976447"
   }
 ]
