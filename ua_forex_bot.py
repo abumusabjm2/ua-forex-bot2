@@ -180,6 +180,7 @@ for pair, (sym, dec, sl_d, tp1_d, tp2_d) in PAIRS.items():
         if any("⛔" in w for w in news_warnings):
             msg = f"""📊 UA FOREX SIGNAL - NEWS FILTER
 Pair: {pair}
+Session: {get_session()}
 Signal: WAIT ⏳ - NEWS COMING
 Price Now: {price:.{dec}f}
 
