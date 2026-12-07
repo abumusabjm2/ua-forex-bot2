@@ -207,8 +207,14 @@ Price Now: {price:.{dec}f}
     winrate = get_winrate(pair)
 
     if signal == "WAIT":
-        send(f""" 📊 UA FOREX - SMART\nPair: {pair}\nSession: {get_session()}\nSignal: WAIT ⏳\nPrice: {price:.{dec}f}\nRSI: {r:.1f}\nReason: {reason}""")
-        continue
+    # Kada ka tsallake, ka tura WAIT suma don sanin bot yana aiki
+    send(f"""⏳ UA FOREX - WAIT
+Pair: {pair}
+Price: {price:.2f}
+Reason: {reason}
+RSI: {r:.1f}
+Bot yana aiki, babu setup yanzu.""")
+    continue
 
     if signal == "BUY":
         sl = price - sl_d; tp1 = price + tp1_d; tp2 = price + tp2_d
