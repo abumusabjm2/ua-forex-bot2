@@ -209,10 +209,6 @@ Price Now: {price:.{dec}f}
     if signal == "WAIT":
     send("WAIT - " + pair + " - " + reason)
     continue
-Reason: {reason}
-RSI: {r:.1f}
-Bot yana aiki, babu setup yanzu.""")
-    continue
 
     if signal == "BUY":
         sl = price - sl_d; tp1 = price + tp1_d; tp2 = price + tp2_d
