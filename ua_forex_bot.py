@@ -207,9 +207,8 @@ Price Now: {price:.{dec}f}
     winrate = get_winrate(pair)
 
     if signal == "WAIT":
-    send(f"WAIT - {pair} - Price {price:.2f} - {reason}")
+    send("WAIT - " + pair + " - " + reason)
     continue
-Price: {price:.2f}
 Reason: {reason}
 RSI: {r:.1f}
 Bot yana aiki, babu setup yanzu.""")
