@@ -206,9 +206,7 @@ Price Now: {price:.{dec}f}
 
     winrate = get_winrate(pair)
 
-    if signal == "WAIT":
-    send("WAIT - " + pair + " - " + reason)
-    continue
+if signal == "WAIT": send("WAIT - " + pair + " - " + reason); continue
 
     if signal == "BUY":
         sl = price - sl_d; tp1 = price + tp1_d; tp2 = price + tp2_d
