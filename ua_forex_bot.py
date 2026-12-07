@@ -207,9 +207,8 @@ Price Now: {price:.{dec}f}
     winrate = get_winrate(pair)
 
     if signal == "WAIT":
-    # Kada ka tsallake, ka tura WAIT suma don sanin bot yana aiki
-    send(f"""⏳ UA FOREX - WAIT
-Pair: {pair}
+    send(f"WAIT - {pair} - Price {price:.2f} - {reason}")
+    continue
 Price: {price:.2f}
 Reason: {reason}
 RSI: {r:.1f}
