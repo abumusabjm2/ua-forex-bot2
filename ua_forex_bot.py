@@ -206,16 +206,16 @@ Price Now: {price:.{dec}f}
 
     winrate = get_winrate(pair)
 
-if signal == "WAIT": send("WAIT - " + pair + " - " + reason); continue
+    if signal == "WAIT":
+        send("WAIT - " + pair + " - " + reason)
+        continue
 
-        # wani code a sama
-    if signal == "BUY":   # <- ya daidaita da layin da ke sama
+    if signal == "BUY":
         sl = price - sl_d; tp1 = price + tp1_d; tp2 = price + tp2_d
         emoji = "🟢"
     else:
         sl = price + sl_d; tp1 = price - tp1_d; tp2 = price - tp2_d
         emoji = "🔴"
-
     # Ajiye signal don tracker
     history.append({
         "pair": pair, "signal": signal, "entry": price, "sl": sl,
