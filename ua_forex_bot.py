@@ -208,7 +208,8 @@ Price Now: {price:.{dec}f}
 
 if signal == "WAIT": send("WAIT - " + pair + " - " + reason); continue
 
-    if signal == "BUY":
+        # wani code a sama
+    if signal == "BUY":   # <- ya daidaita da layin da ke sama
         sl = price - sl_d; tp1 = price + tp1_d; tp2 = price + tp2_d
         emoji = "🟢"
     else:
