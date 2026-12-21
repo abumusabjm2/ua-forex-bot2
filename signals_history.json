@@ -4116,8 +4116,10 @@
     "sl": 3672.0,
     "tp1": 3681.0,
     "tp2": 3685.0,
-    "status": "OPEN",
-    "time": "2026-12-18 22:00:28.389292"
+    "status": "CLOSED",
+    "time": "2026-12-18 22:00:28.389292",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.0
   },
   {
     "pair": "BTC/USD",
@@ -4162,8 +4164,10 @@
     "sl": 3672.1,
     "tp1": 3681.1,
     "tp2": 3685.1,
-    "status": "OPEN",
-    "time": "2026-12-18 22:26:24.322379"
+    "status": "CLOSED",
+    "time": "2026-12-18 22:26:24.322379",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.0
   },
   {
     "pair": "BTC/USD",
@@ -4208,8 +4212,10 @@
     "sl": 3672.1,
     "tp1": 3681.1,
     "tp2": 3685.1,
-    "status": "OPEN",
-    "time": "2026-12-19 01:00:31.687137"
+    "status": "CLOSED",
+    "time": "2026-12-19 01:00:31.687137",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.0
   },
   {
     "pair": "BTC/USD",
@@ -4254,8 +4260,10 @@
     "sl": 3672.1,
     "tp1": 3681.1,
     "tp2": 3685.1,
-    "status": "OPEN",
-    "time": "2026-12-19 01:41:35.422914"
+    "status": "CLOSED",
+    "time": "2026-12-19 01:41:35.422914",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.0
   },
   {
     "pair": "BTC/USD",
@@ -4300,8 +4308,10 @@
     "sl": 3674.9,
     "tp1": 3683.9,
     "tp2": 3687.9,
-    "status": "OPEN",
-    "time": "2026-12-19 07:37:32.689029"
+    "status": "CLOSED",
+    "time": "2026-12-19 07:37:32.689029",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.0
   },
   {
     "pair": "Crude Oil",
@@ -4332,8 +4342,10 @@
     "sl": 3674.9,
     "tp1": 3683.9,
     "tp2": 3687.9,
-    "status": "OPEN",
-    "time": "2026-12-19 08:00:28.808801"
+    "status": "CLOSED",
+    "time": "2026-12-19 08:00:28.808801",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.0
   },
   {
     "pair": "Crude Oil",
@@ -4364,8 +4376,10 @@
     "sl": 3674.9,
     "tp1": 3683.9,
     "tp2": 3687.9,
-    "status": "OPEN",
-    "time": "2026-12-19 13:00:30.109368"
+    "status": "CLOSED",
+    "time": "2026-12-19 13:00:30.109368",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.0
   },
   {
     "pair": "BTC/USD",
@@ -4408,8 +4422,10 @@
     "sl": 3674.9,
     "tp1": 3683.9,
     "tp2": 3687.9,
-    "status": "OPEN",
-    "time": "2026-12-19 13:36:26.389363"
+    "status": "CLOSED",
+    "time": "2026-12-19 13:36:26.389363",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.4
   },
   {
     "pair": "BTC/USD",
@@ -4452,8 +4468,10 @@
     "sl": 3674.9,
     "tp1": 3683.9,
     "tp2": 3687.9,
-    "status": "OPEN",
-    "time": "2026-12-19 17:54:46.932580"
+    "status": "CLOSED",
+    "time": "2026-12-19 17:54:46.932580",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.0
   },
   {
     "pair": "BTC/USD",
@@ -4496,8 +4514,10 @@
     "sl": 3674.9,
     "tp1": 3683.9,
     "tp2": 3687.9,
-    "status": "OPEN",
-    "time": "2026-12-19 21:01:26.437511"
+    "status": "CLOSED",
+    "time": "2026-12-19 21:01:26.437511",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.4
   },
   {
     "pair": "BTC/USD",
@@ -4540,8 +4560,10 @@
     "sl": 3674.9,
     "tp1": 3683.9,
     "tp2": 3687.9,
-    "status": "OPEN",
-    "time": "2026-12-19 22:00:27.790985"
+    "status": "CLOSED",
+    "time": "2026-12-19 22:00:27.790985",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.4
   },
   {
     "pair": "Crude Oil",
@@ -4572,8 +4594,10 @@
     "sl": 3674.9,
     "tp1": 3683.9,
     "tp2": 3687.9,
-    "status": "OPEN",
-    "time": "2026-12-19 23:55:49.067762"
+    "status": "CLOSED",
+    "time": "2026-12-19 23:55:49.067762",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.4
   },
   {
     "pair": "BTC/USD",
@@ -4616,8 +4640,10 @@
     "sl": 3674.9,
     "tp1": 3683.9,
     "tp2": 3687.9,
-    "status": "OPEN",
-    "time": "2026-12-20 01:00:35.903829"
+    "status": "CLOSED",
+    "time": "2026-12-20 01:00:35.903829",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.4
   },
   {
     "pair": "BTC/USD",
@@ -4754,8 +4780,10 @@
     "sl": 1.2781999999999998,
     "tp1": 1.2752,
     "tp2": 1.2736999999999998,
-    "status": "OPEN",
-    "time": "2026-12-20 23:12:41.604835"
+    "status": "CLOSED",
+    "time": "2026-12-20 23:12:41.604835",
+    "result": "LOSS \u274c",
+    "closed_price": 1.2789
   },
   {
     "pair": "XAU/USD",
@@ -4764,8 +4792,10 @@
     "sl": 3674.9,
     "tp1": 3683.9,
     "tp2": 3687.9,
-    "status": "OPEN",
-    "time": "2026-12-20 23:12:42.123557"
+    "status": "CLOSED",
+    "time": "2026-12-20 23:12:42.123557",
+    "result": "WIN TP2 \ud83c\udfc6",
+    "closed_price": 3702.4
   },
   {
     "pair": "BTC/USD",
@@ -4786,5 +4816,55 @@
     "tp2": 79.69,
     "status": "OPEN",
     "time": "2026-12-20 23:12:43.778670"
+  },
+  {
+    "pair": "EUR/USD",
+    "signal": "BUY",
+    "entry": 1.0692,
+    "sl": 1.0682,
+    "tp1": 1.0712,
+    "tp2": 1.0727,
+    "status": "OPEN",
+    "time": "2026-12-21 01:00:36.733466"
+  },
+  {
+    "pair": "GBP/USD",
+    "signal": "SELL",
+    "entry": 1.2789,
+    "sl": 1.2798999999999998,
+    "tp1": 1.2769,
+    "tp2": 1.2753999999999999,
+    "status": "OPEN",
+    "time": "2026-12-21 01:00:37.229239"
+  },
+  {
+    "pair": "XAU/USD",
+    "signal": "BUY",
+    "entry": 3702.9,
+    "sl": 3699.9,
+    "tp1": 3708.9,
+    "tp2": 3712.9,
+    "status": "OPEN",
+    "time": "2026-12-21 01:00:37.770489"
+  },
+  {
+    "pair": "BTC/USD",
+    "signal": "BUY",
+    "entry": 45970.04,
+    "sl": 45720.04,
+    "tp1": 46470.04,
+    "tp2": 46870.04,
+    "status": "OPEN",
+    "time": "2026-12-21 01:00:38.176346"
+  },
+  {
+    "pair": "Crude Oil",
+    "signal": "BUY",
+    "entry": 80.92,
+    "sl": 80.62,
+    "tp1": 81.52,
+    "tp2": 81.92,
+    "status": "OPEN",
+    "time": "2026-12-21 01:00:39.057477"
   }
 ]
